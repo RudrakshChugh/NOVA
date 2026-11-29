@@ -63,7 +63,7 @@ function ScoreTable({ title, subtitle, result, highlight }) {
   )
 }
 
-export default function Engines({ course, user }) {
+export default function Engines({ course }) {
   const [papers, setPapers] = useState([])
   const [pairs, setPairs] = useState(null)
   const [model, setModel] = useState(null)

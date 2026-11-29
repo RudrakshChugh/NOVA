@@ -473,7 +473,7 @@ function CourseOutcomes({ course, canUpload }) {
 
 /* ─── page ───────────────────────────────────────────────────────────────────────────────── */
 
-export default function Materials({ course, user, go }) {
+export default function Materials({ course, go }) {
   const canUpload = course.your_role === 'coordinator'
   return (
     <>

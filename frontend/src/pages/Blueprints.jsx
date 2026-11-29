@@ -15,7 +15,7 @@ const FIELD_HELP = {
   Type: 'mcq needs exactly four options with the key among them; numerical needs numbers in both stem and answer; short and long answer need neither.',
 }
 
-export default function Blueprints({ course, user, go }) {
+export default function Blueprints({ course, go }) {
   const [blueprints, setBlueprints] = useState([])
   const [selected, setSelected] = useState(null)
   const [rows, setRows] = useState([])

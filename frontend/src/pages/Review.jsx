@@ -28,7 +28,7 @@ function stateOf(q) {
 
 const DECISION_LABEL = { accept: 'accepted', edit: 'edited', reject: 'rejected' }
 
-export default function Review({ course, user, runId, go }) {
+export default function Review({ course, runId, go }) {
   const [runs, setRuns] = useState([])
   const [current, setCurrent] = useState(runId)
   const [candidates, setCandidates] = useState([])

@@ -183,7 +183,7 @@ function Quality({ report }) {
 
 /* ─── page ───────────────────────────────────────────────────────────────────────────────── */
 
-export default function Evaluation({ course, user }) {
+export default function Evaluation({ course }) {
   const [arms, setArms] = useState(null)
   const [blueprints, setBlueprints] = useState([])
   const [blueprintId, setBlueprintId] = useState('')
