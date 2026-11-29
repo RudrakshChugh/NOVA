@@ -7,3 +7,16 @@ export const WORKFLOW = [
   { key: 'bank', n: 5, label: 'Bank', title: 'Question bank', blurb: 'Published, with provenance' },
   { key: 'paper', n: 6, label: 'Paper', title: 'Assemble the paper', blurb: 'Order, check, print' },
 ]
+
+// A blueprint row stores its outcome as "CO1 Explain …", but an outcome typed in by hand may have
+// no code at all. Only a first word that looks like a code is treated as one; otherwise the whole
+// text is the outcome and there is no code to show.
+const OUTCOME_CODE = /^(?:[A-Za-z]{1,4}[\s-]?)?\d{1,2}[.:)]?$/
+
+export function outcomeParts(text) {
+  const words = (text || '').trim().split(/\s+/)
+  if (words.length > 1 && OUTCOME_CODE.test(words[0])) {
+    return { code: words[0].replace(/[.:)]$/, ''), rest: words.slice(1).join(' ') }
+  }
+  return { code: '', rest: (text || '').trim() }
+}

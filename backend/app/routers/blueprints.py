@@ -43,7 +43,7 @@ def level_warnings(constraints) -> list[str]:
         if stated is None or c.bloom_level not in compliance.BLOOM_CUES:
             continue
         if compliance.bloom_rank(c.bloom_level) > compliance.bloom_rank(stated):
-            code = c.course_outcome.split()[0] if c.course_outcome.split() else "its outcome"
+            code = compliance.outcome_code(c.course_outcome) or "its outcome"
             out.append(
                 f"Row {c.position + 1} is set at \u201c{c.bloom_level}\u201d, but {code} is stated at "
                 f"\u201c{stated}\u201d. The question would examine more than the outcome commits to."

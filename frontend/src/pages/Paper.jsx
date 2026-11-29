@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api, download } from '../api'
+import { outcomeParts } from '../workflow'
 import { Badge, Btn, Card, Empty, Explainer, Field, Note, PageHead, Stat, Table, useToast } from '../components/ui'
 
 const PARTS = ['', 'a', 'b', 'c', 'd']
@@ -327,7 +328,7 @@ export default function Paper({ course, go }) {
                     ? <input type="number" min={1} style={{ width: 70 }} value={item.marks}
                              onChange={(e) => setItem(i, 'marks', e.target.value)} />
                     : item.marks}</td>
-                  <td className="muted">{(item.course_outcome || '').split(' ')[0]}</td>
+                  <td className="muted">{outcomeParts(item.course_outcome).code || '-'}</td>
                   <td className="muted cap">{item.bloom_level}</td>
                   {canEdit && !frozen && (
                     <td>
@@ -370,7 +371,7 @@ export default function Paper({ course, go }) {
                       <tr key={e.entry_id}>
                         <td className="prose">{e.snapshot.stem}</td>
                         <td>{c.marks}</td>
-                        <td className="muted">{(c.course_outcome || '').split(' ')[0]}</td>
+                        <td className="muted">{outcomeParts(c.course_outcome).code || '-'}</td>
                         <td className="muted cap">{c.bloom_level}</td>
                         <td className="muted">Blueprint v{e.snapshot.blueprint?.version ?? '?'}</td>
                         <td>

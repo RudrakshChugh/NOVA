@@ -230,3 +230,16 @@ def test_removing_an_outcome_unlinks_the_rows_rather_than_breaking_them(client, 
     assert row["outcome_id"] is None
     # the wording it was written with survives, so the question it produced still means something
     assert row["course_outcome"] == "CO2 Apply addressing and subnetting"
+
+
+def test_only_a_code_like_first_word_is_read_as_the_outcome_code():
+    """An outcome typed without a code starts with an ordinary word. Showing that word as the code
+    put "Elicit," in the dashboard's code column and in the answer key's CO column."""
+    from app.services.compliance import outcome_code
+
+    assert outcome_code("CO1 Explain the elements of the analysis model") == "CO1"
+    assert outcome_code("CLO-2: Analyze requirements") == "CLO-2"
+    assert outcome_code("3. Apply estimation techniques") == "3"
+    assert outcome_code("Elicit, describe, and evaluate a system's requirements") == ""
+    assert outcome_code("Demonstrate the use of design principles") == ""
+    assert outcome_code("") == ""

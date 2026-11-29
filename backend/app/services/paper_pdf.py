@@ -21,6 +21,8 @@ from reportlab.lib.units import mm
 from reportlab.pdfgen import canvas as pdf_canvas
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
+from .compliance import outcome_code
+
 BLOOM_LEVEL = {
     "remember": "L1", "understand": "L2", "apply": "L3",
     "analyze": "L4", "evaluate": "L5", "create": "L6",
@@ -224,7 +226,7 @@ def render(snapshot: dict, with_answers: bool = False) -> bytes:
         ]
         if mapping:
             row += [
-                Paragraph(_escape((item.get("course_outcome") or "").split(" ", 1)[0]), CELL),
+                Paragraph(_escape(outcome_code(item.get("course_outcome") or "") or "-"), CELL),
                 Paragraph(BLOOM_LEVEL.get(item.get("bloom_level"), ""), CELL),
             ]
         rows.append(row)

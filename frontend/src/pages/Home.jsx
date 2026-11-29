@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { api } from '../api'
 import Icon from '../components/Icon'
-import { WORKFLOW } from '../workflow'
+import { WORKFLOW, outcomeParts } from '../workflow'
 import { Btn, Card, Empty } from '../components/ui'
 
 /** A number that counts up to its value the first time it appears. */
@@ -169,7 +169,7 @@ export default function Home({ course, go, progress }) {
                     <span className="t">
                       {c.stem}
                       <small>
-                        Q{c.constraint.position + 1} · {c.constraint.course_outcome.split(' ')[0]} · {c.constraint.bloom_level} · {c.constraint.marks} marks
+                        Q{c.constraint.position + 1}{outcomeParts(c.constraint.course_outcome).code ? ` · ${outcomeParts(c.constraint.course_outcome).code}` : ''} · {c.constraint.bloom_level} · {c.constraint.marks} marks
                         {c.novelty?.is_duplicate ? ' · repeats an existing question' : ''}
                         {c.compliance && !c.compliance.is_compliant ? ` · ${c.compliance.violations.length} check(s) failed` : ''}
                       </small>
@@ -185,13 +185,13 @@ export default function Home({ course, go, progress }) {
               : coverage.length === 0
                 ? <p className="muted">Freeze a blueprint to see how its marks are spread across the course outcomes.</p>
                 : <div className="coverage">{coverage.map((c) => {
-                  const [code, ...rest] = c.name.split(' ')
+                  const { code, rest } = outcomeParts(c.name)
                   return (
-                    <div key={c.name} className="cov-row" title={c.name}>
-                      <span className="code">{code}</span>
+                    <div key={c.name} className={`cov-row${code ? '' : ' nocode'}`} title={c.name}>
+                      {code && <span className="code">{code}</span>}
                       <span className="progress"><i style={{ width: `${c.share * 100}%` }} /></span>
                       <span className="val">{c.marks} · {Math.round(c.share * 100)}%</span>
-                      <span className="name">{rest.join(' ')}</span>
+                      <span className="name">{rest}</span>
                     </div>
                   )
                 })}</div>}

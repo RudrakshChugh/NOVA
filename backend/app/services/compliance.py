@@ -134,6 +134,18 @@ def outcome_bloom_level(outcome_text: str) -> str | None:
     return classify_bloom(text)
 
 
+_OUTCOME_CODE = re.compile(r"(?:[A-Za-z]{1,4}[\s-]?)?\d{1,2}[.:)]?")
+
+
+def outcome_code(outcome_text: str) -> str:
+    """The code an outcome starts with ("CO1", "CLO-2", "3."), or "" when it has none. An outcome
+    typed in by hand may start with an ordinary word, and that word is not a name for it."""
+    words = (outcome_text or "").split()
+    if len(words) > 1 and _OUTCOME_CODE.fullmatch(words[0]):
+        return words[0].rstrip(".:)")
+    return ""
+
+
 def bloom_rank(level: str) -> int:
     return _LEVEL_RANK[level]
 
