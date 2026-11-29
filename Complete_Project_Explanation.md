@@ -203,8 +203,8 @@ what, and why — including the automatic grant at first sign-in for an address 
 
 ## 2.2 The journey, end to end
 
-The sidebar is the workflow. Five numbered steps, each with a completion tick, plus two analysis
-screens and one admin screen.
+The top bar is the workflow. Six numbered steps, each with a completion tick, plus a home
+dashboard, two analysis screens and one admin screen.
 
 ```mermaid
 flowchart TD
@@ -1512,10 +1512,10 @@ role granting. See [3.1](#31-the-request-path-and-how-authentication-actually-wo
 |---|---|
 | `App.jsx` | Session bootstrap, the pending-approval screen, page routing, workflow progress ticks, the waiting-for-a-role count |
 | `api.js` | One `fetch` wrapper; attaches the bearer token; carries HTTP status on errors so "no role yet" reads differently from "not allowed" |
-| `components/Shell.jsx` | Sidebar (workflow + analysis + admin), topbar, mobile drawer |
+| `components/Shell.jsx` | Top bar with the six-step stepper, the analysis and admin links, and the mobile drawer |
 | `components/ui.jsx` | The design system: Card, Badge, Btn, Stat, Table, Tabs, Note, Empty, Explainer, Toast, Segmented, Progress, Meter, Kbd, `useShortcuts` |
 | `components/Candidate.jsx` | The five-tab candidate view and the decision bar, including the quote-highlighted passage |
-| `pages/*` | Login, Materials, Blueprints, Generate, Review, Bank, Engines, Evaluation, People |
+| `pages/*` | Login, Home, Materials, Blueprints, Generate, Review, Bank, Paper, Engines, Evaluation, People |
 | `index.css` | ~600 lines: design tokens, light/dark, the app shell, and breakpoints at 1180 / 1000 / 720 / 560 px |
 
 ---
