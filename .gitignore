@@ -25,3 +25,8 @@ backend/.localdb/
 
 # Papers generated while testing
 /sample-output/
+
+# Working copies of the report and slides; the tracked ones are in docs/
+/Final Report*.docx
+/Final Report*.pdf
+/NOVA presentation*.pdf

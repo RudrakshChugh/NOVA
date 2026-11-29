@@ -216,7 +216,8 @@ The strong regularisation the fit selected (C = 0.01, weights 0.03–0.07) is th
 
 ```text
 ├── plan.md                              # Project plan: scope, evaluation protocol, schema, roadmap
-├── docs/Project_Report.pdf              # Prototype report
+├── docs/NOVA_Final_Report.pdf          # Final project report (.docx beside it)
+├── docs/NOVA_Presentation.pdf          # Evaluation slides
 ├── backend/
 │   ├── requirements.txt
 │   ├── scripts/fetch_embedding_model.py # One-time ONNX model download
