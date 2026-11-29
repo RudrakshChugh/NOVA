@@ -362,7 +362,7 @@ Set `OIDC_ISSUER` and institutional SSO replaces this; turn `DEV_LOGIN` off when
 
 ```powershell
 cd backend
-.\.venv\Scripts\python -m pytest -q                              # 229 tests
+.\.venv\Scripts\python -m pytest -q
 .\.venv\Scripts\python -m pytest -q tests\test_novelty_signals.py  # one suite
 ```
 
@@ -375,7 +375,7 @@ python -m coverage run --branch --source=app -m pytest -q && python -m coverage 
 
 `coverage` and the bundled PostgreSQL come from `pip install -r requirements-dev.txt`.
 
-Tests run against `aqp_test` with their own model paths and a stubbed LLM, so a test run never touches the `aqp` database or the fitted models the app serves.
+Tests default to the local `aqp_test` database and use temporary model paths and a stubbed LLM. If `DATABASE_URL` is already set in your shell, ensure it points to a disposable PostgreSQL database with pgvector before running pytest. The test fixtures drop application tables in the selected database.
 
 ### Stopping
 
