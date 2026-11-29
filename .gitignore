@@ -30,3 +30,6 @@ backend/.localdb/
 /Final Report*.docx
 /Final Report*.pdf
 /NOVA presentation*.pdf
+
+# Course material and past papers collected for the demo; not ours to publish
+/testing-files/
