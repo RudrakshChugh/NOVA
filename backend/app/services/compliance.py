@@ -125,12 +125,30 @@ def cue_verbs(level: str) -> tuple[str, ...]:
 
 
 def outcome_bloom_level(outcome_text: str) -> str | None:
-    """The Bloom level a course outcome is itself stated at, read from its leading verb.
+    """The Bloom level a course outcome is itself stated at, read from its leading verbs.
 
-    "CO3 Design a normalised schema ..." is stated at `create`. The outcome code is dropped
-    first so that it cannot be mistaken for a word. Returns None when the statement opens with
-    no recognised cue, which is common and means only that nothing can be said."""
+    "CO3 Design a normalised schema ..." is stated at `create`. An outcome often opens with a
+    list, "Elicit, describe, and evaluate a system's requirements ...", and then it commits to the
+    highest level in that list, not the first one. Only the opening list is read: a cue word
+    further in ("the use of design principles") is a noun there, not what the student must do.
+    The outcome code is dropped first so that it cannot be mistaken for a word. Returns None when
+    the statement opens with no recognised cue, which is common and means only that nothing can
+    be said."""
     text = re.sub(r"^\s*C[O0]\s*[-.]?\s*\d{1,2}\s*[-:.)]?\s*", "", outcome_text, flags=re.IGNORECASE)
+    words = text.split()
+    leading: list[str] = []
+    i = 0
+    while i < len(words):
+        leading.append(words[i].strip(",;").lower())
+        listed = words[i].endswith(",")
+        i += 1
+        if i < len(words) and words[i].lower() in ("and", "or"):
+            i += 1
+        elif not listed:
+            break
+    levels = [lvl for verb in leading for lvl, cues in BLOOM_CUES.items() if verb in cues]
+    if levels:
+        return max(levels, key=_LEVEL_RANK.__getitem__)
     return classify_bloom(text)
 
 

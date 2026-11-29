@@ -526,3 +526,14 @@ def test_the_evidence_check_never_raises_and_names_who_made_it():
     assert claims.check(Up(), "q", "a", []) is None
     report = claims.check(Up(), "q", "a", _passages())
     assert report["material_verified"] == 1 and report["checked_by"] == "stub:up"
+
+
+def test_an_outcome_that_opens_with_a_list_of_verbs_is_stated_at_the_highest_of_them():
+    """"Elicit, describe, and evaluate ..." was read as `understand` from "describe", so every
+    analyze and apply row on it drew a warning that the outcome does not commit to that level."""
+    read = compliance.outcome_bloom_level
+    assert read("CO2 Elicit, describe, and evaluate a system's requirements and analyze them using various UML models.") == "evaluate"
+    assert read("Apply and use various UML models for software analysis, design and testing.") == "apply"
+    # a cue word further in is a noun there, and does not raise the level
+    assert read("CO3 Demonstrate the use of design principles in designing data and architecture.") == "apply"
+    assert read("CO1 Analyze software development process models for software development life cycle.") == "analyze"
