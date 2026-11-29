@@ -10,7 +10,7 @@
     <img src="https://img.shields.io/badge/React-Vite-61dafb?logo=react&logoColor=black" alt="React">
     <img src="https://img.shields.io/badge/ONNX%20Runtime-Embeddings-005CED" alt="ONNX Runtime">
     <img src="https://img.shields.io/badge/LightGBM-Ranker-green?logo=lightgbm" alt="LightGBM">
-    <img src="https://img.shields.io/badge/LLM-Ollama%20%7C%20Anthropic-orange" alt="LLM adapters">
+    <img src="https://img.shields.io/badge/LLM-Ollama%20%7C%20Groq%20%7C%20Anthropic-orange" alt="LLM adapters">
   </p>
 </p>
 
@@ -179,21 +179,24 @@ Measurement is never switched off — every arm's drafts are still checked and a
 
 | What | Result |
 |---|---|
-| Automated tests | **66 passing** — unit tests for every signal, the split rule, the metrics and the selection rule; pipeline tests for ingestion → generation → audit → review → publish, the novelty engine, the ranker, and the evaluation harness |
-| Live run on real course material | 26-page *Data Flow Diagrams* deck → 42 passages, 26/26 pages covered; 6 candidates in 6 min 40 s on a local 8B model; 4/6 compliant, violations caught on `bloom_level`, `marks` and `grounding` |
+| Automated tests | **229 passing** in about 11 s. Unit tests for every signal, the split rule, the metrics and the selection rule; pipeline tests for ingestion, generation, audit, review, publishing, paper printing, the novelty engine, the ranker and the evaluation harness. Coverage: 92.3% of statements, 77.5% of branches |
+| Pilot run (September) | 26-page *Data Flow Diagrams* handout → 42 passages, 26/26 pages covered; 6 candidates in 6 min 40 s on a local 8B model; 4/6 compliant, violations caught on `bloom_level`, `marks` and `grounding` |
+| Second run (November) | 90 pages of UCS503 Unit 2 slides → 467 passages; five past papers → 38 questions; hosted model through Groq. 31 candidates over six runs: 29 compliant on the first draft, all 31 after repair. A blueprint row on a topic the slides do not cover was skipped and reported, not drafted |
 | Embedding backend swap | ONNX vectors **bit-identical** to the previous PyTorch vectors across stored chunks (max elementwise difference 0.0) |
-| Novelty engine on real data | 15-question demo paper → 72 labelled pairs → fitted combiner, held-out evaluation run |
+| Novelty engine on real data | 38 past questions → 139 labelled pairs → fitted combiner (threshold 0.251), evaluated on 23 held-out pairs |
 
 ### The novelty result is not yet a claim
 
-On the current 14-pair test fold the four-signal combiner scores precision, recall and F1 of 1.000 with interval [1.000, 1.000] — **and so does the single embedding threshold it is supposed to beat**. Both separate the data perfectly, so this measures nothing about the engine.
+On the 23-pair test fold the four-signal combiner catches 12 of 12 duplicates and flags 0 of 11 non-duplicates, **and so does the single embedding threshold (0.80) it is supposed to beat**. Both separate the data perfectly, so this does not yet show an advantage for the engine.
 
-That is the situation plan §5 predicts: 72 pairs built from 15 questions is far below the 300-pair floor, and transformed variants of distinct questions are not hard enough negatives. The honest reading is that the engine is **mechanically verified and statistically untested**. Two things change it, both needing institutional data:
+The reason is the data. The duplicates were made by transforming real questions, and they are easy: the lowest-scoring duplicate has a cosine similarity of 0.90 and the highest-scoring non-duplicate 0.58. The honest reading is that the engine is **mechanically verified and statistically untested**. Two things change it, both needing institutional data:
 
-1. **Real past papers across two or more years**, which contain genuinely near-duplicate questions on the same concept — the cases a cosine threshold gets wrong.
+1. **Past papers across more years**, which contain genuinely near-duplicate questions on the same concept, the cases a cosine threshold gets wrong.
 2. **At least 300 labelled pairs**, so the 20% test fold holds 60+ and a bootstrap interval on F1 is narrower than ±0.10.
 
-The strong regularisation the fit selected (C = 0.01, weights 0.03–0.07) is the same symptom: at this sample size every setting ties on validation, so the selection is uninformative rather than wrong. The model card reports the C and the fold sizes so this is visible rather than buried.
+On single questions the fitted model behaves as intended: a verbatim copy of a past question scores 1.00, the same question with different numbers 0.999, a reworded version 0.61, and a different question on the same topic 0.001.
+
+The reviewer ranker has not been fitted on real reviews, and no reviewer study has been run. Both are implemented and tested, and both wait for review data.
 
 ---
 
@@ -224,8 +227,8 @@ The strong regularisation the fit selected (C = 0.01, weights 0.03–0.07) is th
 │   ├── data/models/                     # ONNX embedder, fitted combiner, fitted ranker (JSON)
 │   ├── app/
 │   │   ├── main.py  config.py  db.py  models.py  schemas.py  auth.py
-│   │   ├── routers/                     # auth, materials, pyqs, blueprints, runs,
-│   │   │                                #   reviews, bank, novelty, evaluation
+│   │   ├── routers/                     # auth, courses, materials, pyqs, blueprints, runs,
+│   │   │                                #   reviews, bank, papers, novelty, evaluation, system
 │   │   ├── services/
 │   │   │   ├── ingestion.py             #   PDF/DOCX -> sentence windows -> embeddings
 │   │   │   ├── pyq_ingestion.py         #   past paper -> individual questions + metadata
@@ -233,13 +236,15 @@ The strong regularisation the fit selected (C = 0.01, weights 0.03–0.07) is th
 │   │   │   ├── retrieval.py             #   pgvector similarity search
 │   │   │   ├── compliance.py            #   rule-based blueprint checks + Bloom classifier
 │   │   │   ├── orchestrator.py          #   retrieve -> draft -> audit -> repair, per arm
+│   │   │   ├── claims.py                #   evidence check on answer keys (quotes verified verbatim)
+│   │   │   ├── paper_pdf.py             #   question paper in the institute layout
 │   │   │   ├── review.py                #   normalised Levenshtein distance
 │   │   │   ├── metrics.py               #   bootstrap, Wilson, McNemar, kappa, NDCG
 │   │   │   ├── novelty/                 #   signals, combiner, pairs, dataset, training
 │   │   │   ├── ranker/                  #   features, models, training
 │   │   │   └── evaluation/              #   arms, harness, report
-│   └── tests/                           # 66 tests: unit + four pipeline suites
-└── frontend/src/                        # React: 5-step journey + Engines + Evaluation
+│   └── tests/                           # 229 tests: unit + pipeline suites
+└── frontend/src/                        # React: 6-step journey + Engines + Evaluation
     ├── pages/                           #   Materials, Blueprints, Generate, Review, Bank,
     │                                    #   Engines, Evaluation, Login
     └── components/                      #   Candidate (with blinded mode), Stats
@@ -357,7 +362,7 @@ Set `OIDC_ISSUER` and institutional SSO replaces this; turn `DEV_LOGIN` off when
 
 ```powershell
 cd backend
-.\.venv\Scripts\python -m pytest -q                              # 124 tests
+.\.venv\Scripts\python -m pytest -q                              # 229 tests
 .\.venv\Scripts\python -m pytest -q tests\test_novelty_signals.py  # one suite
 ```
 
@@ -546,7 +551,7 @@ Rule-based splitting on question numbering (`1.`, `Q1`, `1 a)`, `(a)`, `iii)`) w
 
 The code for every engine is in place. What it needs now is data.
 
-1. **Real past-year papers**, two years or more, replacing the demo paper currently in the database.
+1. **Past-year papers across more years**, beyond the five papers from 2023 and 2024 indexed so far.
 2. **300+ labelled pairs**, so the novelty engine's held-out numbers can distinguish it from the single-threshold baseline.
 3. **Reviewer sittings** — at least three per course before the ranker's comparison means anything.
 4. **A blinded evaluation study** across all seven arms with three seeds, then the report.
