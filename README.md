@@ -246,7 +246,7 @@ The reviewer ranker has not been fitted on real reviews, and no reviewer study h
 │   └── tests/                           # 229 tests: unit + pipeline suites
 └── frontend/src/                        # React: 6-step journey + Engines + Evaluation
     ├── pages/                           #   Materials, Blueprints, Generate, Review, Bank,
-    │                                    #   Engines, Evaluation, Login
+    │                                    #   Paper (assembly), Engines, Evaluation, Login
     └── components/                      #   Candidate (with blinded mode), Stats
 ```
 
