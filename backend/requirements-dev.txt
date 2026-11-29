@@ -1,0 +1,4 @@
+# Extras for local development and measurement; not needed by the deployed service.
+-r requirements.txt
+pixeltable-pgserver   # self-contained PostgreSQL with pgvector, started by scripts/dev_db.py
+coverage              # statement and branch coverage of the test suite

@@ -366,6 +366,15 @@ cd backend
 .\.venv\Scripts\python -m pytest -q tests\test_novelty_signals.py  # one suite
 ```
 
+On macOS or Linux, from `backend/` with the virtualenv active:
+
+```bash
+python -m pytest -q
+python -m coverage run --branch --source=app -m pytest -q && python -m coverage report
+```
+
+`coverage` and the bundled PostgreSQL come from `pip install -r requirements-dev.txt`.
+
 Tests run against `aqp_test` with their own model paths and a stubbed LLM, so a test run never touches the `aqp` database or the fitted models the app serves.
 
 ### Stopping
@@ -380,6 +389,7 @@ Tests run against `aqp_test` with their own model paths and a stubbed LLM, so a 
 | `extension "vector" is not available` | pgvector is not built into this PostgreSQL installation |
 | `FileNotFoundError: ...all-MiniLM-L6-v2-onnx/model.onnx` | `python scripts\fetch_embedding_model.py` has not been run |
 | `connection refused` on 11434 | Ollama is not running — step 2 |
+| `Library not loaded: @rpath/libomp.dylib` in the ranker tests (macOS) | LightGBM needs OpenMP. Install it with `brew install libomp`, or point `DYLD_FALLBACK_LIBRARY_PATH` at the copy scikit-learn ships in `.venv/lib/python3.x/site-packages/sklearn/.dylibs` |
 | Generation sits for minutes | expected: `qwen3:8b` on CPU takes 1-2 min per draft, and `ollama_timeout` allows 900 s |
 | An application control policy blocks a DLL | this stack is deliberately free of PyTorch and PyMuPDF for exactly that reason; do not add them back |
 
