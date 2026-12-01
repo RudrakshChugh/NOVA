@@ -588,7 +588,7 @@ The code for every engine is in place. What it needs now is data.
 
 ## Ownership and use
 
-NOVA, including its source code, its design and its documentation, is owned by **Akshat Kaushik** and **Rudraksh Chugh**. All rights are reserved. The repository is shared for academic viewing and is not released under an open-source licence.
+NOVA, including its source code, its design and its documentation, is owned by **Akshat** and **Rudraksh Chugh**. All rights are reserved. The repository is shared for academic viewing and is not released under an open-source licence.
 
 Anyone who wishes to use, copy, modify, publish or build on any part of this project, for academic or any other purpose, must:
 
