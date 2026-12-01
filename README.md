@@ -586,5 +586,13 @@ The code for every engine is in place. What it needs now is data.
 
 ---
 
-## License
-This project is for academic purposes. Course material uploaded to the platform remains the property of its authors.
+## Ownership and use
+
+NOVA, including its source code, its design and its documentation, is owned by **Akshat Kaushik** and **Rudraksh Chugh**. All rights are reserved. The repository is shared for academic viewing and is not released under an open-source licence.
+
+Anyone who wishes to use, copy, modify, publish or build on any part of this project, for academic or any other purpose, must:
+
+1. **Inform the owners first** by writing to <akaushik_be24@thapar.edu>.
+2. **Give equal credit to both owners** wherever the work is used, shown or published.
+
+The full notice is in [`NOTICE.md`](NOTICE.md). Course material uploaded to the platform remains the property of its authors.
