@@ -595,4 +595,4 @@ Anyone who wishes to use, copy, modify, publish or build on any part of this pro
 1. **Inform the owners first** by writing to <akaushik_be24@thapar.edu>.
 2. **Give equal credit to both owners** wherever the work is used, shown or published.
 
-The full notice is in [`NOTICE.md`](NOTICE.md). Course material uploaded to the platform remains the property of its authors.
+The full notice is in [`NOTICE.md`](NOTICE.md). The course material and past examination papers used with the platform belong to Thapar Institute of Engineering and Technology, Patiala, not to us. They are not part of this project and are not distributed with it.

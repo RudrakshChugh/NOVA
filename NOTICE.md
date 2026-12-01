@@ -12,4 +12,4 @@ any other purpose, you must:
 2. **Give equal credit to both owners**, Akshat and Rudraksh Chugh, wherever the work is used, shown or published.
 
 The open-source libraries and models this project depends on remain under their own licences.
-Course material uploaded to the platform remains the property of its authors.
+The course material and past examination papers used with the platform belong to Thapar Institute of Engineering and Technology, Patiala, not to us. They are not part of this project and are not distributed with it.
