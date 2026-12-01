@@ -33,3 +33,4 @@ backend/.localdb/
 
 # Course material and past papers collected for the demo; not ours to publish
 /testing-files/
+/NOVA presentation*.pptx

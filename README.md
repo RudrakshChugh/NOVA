@@ -234,7 +234,7 @@ The reviewer ranker has not been fitted on real reviews, and no reviewer study h
 ```text
 ├── plan.md                              # Project plan: scope, evaluation protocol, schema, roadmap
 ├── docs/NOVA_Final_Report.pdf          # Final project report (.docx beside it)
-├── docs/NOVA_Presentation.pdf          # Evaluation slides
+├── docs/NOVA_Presentation.pdf          # Evaluation slides (.pptx beside it)
 ├── docs/screenshots/                    # Every screen of the portal, with an index
 ├── backend/
 │   ├── requirements.txt
