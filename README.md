@@ -30,6 +30,20 @@ All four engines of [`plan.md`](plan.md) are implemented. What remains is instit
 
 ---
 
+## Screenshots
+
+The portal on course UCS503, running locally. All fifteen screens, with the dark theme and the phone layout, are in [`docs/screenshots`](docs/screenshots).
+
+| Home | Review |
+|------|--------|
+| [<img src="docs/screenshots/02-home.png" alt="Home: progress through the six steps" width="420">](docs/screenshots/02-home.png) | [<img src="docs/screenshots/06-review.png" alt="Review: a candidate with its checks" width="420">](docs/screenshots/06-review.png) |
+
+| Blueprint | Novelty engine |
+|-----------|----------------|
+| [<img src="docs/screenshots/04-blueprint.png" alt="Blueprint: one row per question" width="420">](docs/screenshots/04-blueprint.png) | [<img src="docs/screenshots/10-engines.png" alt="Engines: fitted novelty model" width="420">](docs/screenshots/10-engines.png) |
+
+---
+
 ## Running it locally without installing PostgreSQL
 
 The backend needs PostgreSQL with the `vector` extension. For development that can live entirely
@@ -221,6 +235,7 @@ The reviewer ranker has not been fitted on real reviews, and no reviewer study h
 ├── plan.md                              # Project plan: scope, evaluation protocol, schema, roadmap
 ├── docs/NOVA_Final_Report.pdf          # Final project report (.docx beside it)
 ├── docs/NOVA_Presentation.pdf          # Evaluation slides
+├── docs/screenshots/                    # Every screen of the portal, with an index
 ├── backend/
 │   ├── requirements.txt
 │   ├── scripts/fetch_embedding_model.py # One-time ONNX model download
